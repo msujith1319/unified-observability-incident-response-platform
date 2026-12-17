@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrderHub · Order management</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="brand"><span class="mark">OH</span><span>OrderHub <small>Order management</small></span></div>
+<div class="header-right"><a href="/docs" target="_blank" rel="noopener">API docs ↗</a><span class="health" id="health" role="status"><i></i> Checking services</span></div>
+</header>
+<main>
+<div class="page-header"><div><h1>Orders overview</h1><p>Browse products, create orders and review recent activity.</p></div><button class="secondary" id="refresh">Refresh</button></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="summary" aria-label="Recent order summary">
+<article><span>Recent orders</span><strong id="order-count">—</strong><small>Latest 200 records</small></article>
+<article><span>Order value</span><strong id="order-value">—</strong><small>Recent orders, GBP</small></article>
+<article><span>Products</span><strong id="product-count">—</strong><small>Available in catalogue</small></article>
+</section>
+<div class="content-grid">
+<section class="panel"><div class="panel-head"><h2>Product catalogue</h2><span>GBP</span></div><div id="products" class="products"><p>Loading products…</p></div></section>
+<section class="panel order-panel"><div class="panel-head"><h2>Create order</h2></div>
+<form id="order-form">
+<label for="customer">Customer name</label><input id="customer" name="customer" required maxlength="100" placeholder="e.g. Alex Smith" autocomplete="off">
+<label for="product">Product</label><select id="product" name="product_id" required><option value="">Choose a product</option></select>
+<label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="100" step="1" value="1" required>
+<div class="estimate"><span>Order total</span><strong id="estimate">£0.00</strong></div>
+<button id="submit-order" type="submit" disabled>Create order</button>
+<p class="hint">Orders are stored in the application database. No payment is collected.</p>
+</form></section>
+</div>
+<section class="panel history"><div class="panel-head"><h2>Recent orders</h2></div>
+<div class="table-scroll"><table>
+<thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Created</th></tr></thead>
+<tbody id="orders"><tr><td colspan="7">Loading orders…</td></tr></tbody></table></div></section>
+<footer>Local training application · <a href="/health" target="_blank" rel="noopener">Health</a> · <a href="/ready" target="_blank" rel="noopener">Readiness</a> · <a href="/metrics" target="_blank" rel="noopener">Metrics</a></footer>
+</main>
+</body></html>
