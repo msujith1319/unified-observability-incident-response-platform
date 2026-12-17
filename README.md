@@ -1,7 +1,7 @@
-<<<<<<< HEAD
+
 # OrderHub — application source only
 
-A small e-commerce order management workload for the Unified Observability & Incident Response Platform. This exercise deliberately includes no Dockerfile, Compose file, .dockerignore, Kubernetes manifests, Terraform, or CI/CD configuration. Write those yourself.
+A small e-commerce order management workload for the Unified Observability & Incident Response Platform.
 
 ## Architecture
 
@@ -54,9 +54,3 @@ python -m unittest discover -s tests -v
 ```
 
 Tests use temporary SQLite storage and actual local HTTP processes. They do not test PostgreSQL or containers.
-
-Once the native app works, your next exercise is writing a Dockerfile from scratch. No containerization solution is supplied.
-=======
-# unified-observability-incident-response-platform
-Cloud-native observability and incident response platform using Docker, Kubernetes, Prometheus, Grafana, Loki and Jaeger.
->>>>>>> 6837013cb504ece88d2250ff912dba2fb2cbba4a
